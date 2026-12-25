@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071729">
+  <title>Para Mi Fiki</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="mensajes.js" defer></script>
+  <script src="paisaje.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="noche">
+    <canvas id="paisaje" aria-hidden="true"></canvas>
+    <canvas id="nieve" aria-hidden="true"></canvas>
+    <audio id="audio" loop preload="metadata" src="./musica.mp3"></audio>
+    <button id="sonido" hidden type="button" aria-label="Reproducir música">
+      <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="estado">Reproducir</span>
+    </button>
+    <section id="inicio">
+      <p class="fecha">25 de diciembre de 2026</p>
+      <h1>Para <em>Mi Fiki</em></h1>
+      <p class="intro">Ya te escribí una carta y aun así me quedaron doce cosas por decirte.</p>
+      <button type="button" class="principal" id="abrir">Abrir mi regalo <span aria-hidden="true">→</span></button>
+      <p class="firma">De John</p>
+    </section>
+    <button type="button" id="reiniciar" hidden>Empezar de nuevo</button>
+    <section id="juego" hidden>
+      <h2 tabindex="-1" id="titulo">Las estrellas que veo en ti</h2>
+      <p id="progreso" role="status"></p>
+      <div id="mapa" role="group" aria-label="Doce estrellas">
+        <canvas id="trazo" aria-hidden="true"></canvas>
+        <span id="iniciales" aria-hidden="true">A <i>&amp;</i> J</span>
+      </div>
+      <button type="button" id="final" class="principal" hidden>Un último mensaje <span aria-hidden="true">→</span></button>
+      <button type="button" id="volver">Volver a la portada</button>
+    </section>
+    <noscript>Activa JavaScript para abrir el regalo.</noscript>
+    <dialog id="nota" aria-labelledby="asunto">
+      <div class="papel">
+        <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+        <p id="numero"></p>
+        <h2 id="asunto"></h2>
+        <p id="texto"></p>
+        <p id="autor" hidden>John</p>
+        <button type="button" class="principal" id="seguir"></button>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>
